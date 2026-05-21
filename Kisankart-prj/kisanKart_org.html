@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KisanKart</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green-50:#f0fdf4;--green-100:#dcfce7;--green-200:#bbf7d0;--green-300:#86efac;
+  --green-400:#4ade80;--green-500:#22c55e;--green-600:#16a34a;--green-700:#15803d;
+  --green-800:#166534;--green-900:#14532d;
+  --amber-50:#fffbeb;--amber-100:#fef3c7;--amber-400:#fbbf24;--amber-500:#f59e0b;--amber-600:#d97706;
+  --earth-100:#fef9f0;--earth-200:#fdf0d5;
+  --text-dark:#1a2e1a;--text-mid:#374151;--text-light:#6b7280;
+  --card-bg:#ffffff;--page-bg:#f6faf6;
+  --border:#e5e7eb;--border-light:#f0f4f0;
+  --shadow:0 2px 8px rgba(0,0,0,0.08);--shadow-md:0 4px 16px rgba(0,0,0,0.12);
+  --radius:12px;--radius-sm:8px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--page-bg);color:var(--text-dark);min-height:100vh;font-size:15px}
+h1,h2,h3,.brand{font-family:'Playfair Display',serif}
+
+/* AUTH */
+.auth-page{min-height:100vh;display:flex;background:linear-gradient(135deg,var(--green-800) 0%,var(--green-600) 50%,var(--amber-500) 100%)}
+.auth-left{flex:1;display:flex;flex-direction:column;justify-content:center;padding:3rem;color:#fff}
+.auth-left h1{font-size:3rem;line-height:1.1;margin-bottom:1rem}
+.auth-left p{font-size:1.1rem;opacity:0.85;line-height:1.6;max-width:420px}
+.auth-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:6px 14px;font-size:13px;margin-bottom:1.5rem;backdrop-filter:blur(4px)}
+.auth-right{width:460px;background:var(--card-bg);display:flex;align-items:center;justify-content:center;padding:3rem}
+.auth-form{width:100%}
+.auth-form h2{font-size:1.8rem;margin-bottom:0.4rem;color:var(--text-dark)}
+.auth-form p{color:var(--text-light);margin-bottom:2rem;font-size:14px}
+.form-group{margin-bottom:1.1rem}
+.form-group label{display:block;font-size:13px;font-weight:500;color:var(--text-mid);margin-bottom:5px}
+.form-group input,.form-group select{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:14px;outline:none;transition:border-color 0.2s;background:#fff;color:var(--text-dark)}
+.form-group input:focus,.form-group select:focus{border-color:var(--green-500)}
+.role-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.2rem}
+.role-btn{padding:12px;border:2px solid var(--border);border-radius:var(--radius-sm);background:#fff;cursor:pointer;text-align:center;transition:all 0.2s;font-family:inherit;font-size:14px;font-weight:500;color:var(--text-mid)}
+.role-btn.active{border-color:var(--green-600);background:var(--green-50);color:var(--green-800)}
+.role-btn .role-icon{font-size:24px;display:block;margin-bottom:4px}
+.btn-primary{width:100%;padding:12px;background:var(--green-600);color:#fff;border:none;border-radius:var(--radius-sm);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background 0.2s}
+.btn-primary:hover{background:var(--green-700)}
+.btn-sm{padding:7px 14px;border-radius:6px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s;border:1.5px solid transparent}
+.btn-green{background:var(--green-600);color:#fff;border-color:var(--green-600)}
+.btn-green:hover{background:var(--green-700)}
+.btn-outline{background:transparent;color:var(--green-700);border-color:var(--green-300)}
+.btn-outline:hover{background:var(--green-50)}
+.btn-red{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+.btn-red:hover{background:#fecaca}
+.auth-toggle{text-align:center;margin-top:1.5rem;font-size:14px;color:var(--text-light)}
+.auth-toggle a{color:var(--green-700);font-weight:600;cursor:pointer;text-decoration:none}
+
+/* NAV */
+.navbar{background:var(--green-800);color:#fff;padding:0 2rem;display:flex;align-items:center;height:60px;position:sticky;top:0;z-index:100;gap:2rem}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#fff;margin-right:auto;display:flex;align-items:center;gap:8px}
+.nav-brand span{font-size:22px}
+.nav-link{color:rgba(255,255,255,0.75);font-size:14px;font-weight:500;cursor:pointer;padding:6px 10px;border-radius:6px;transition:all 0.2s;background:none;border:none;font-family:inherit}
+.nav-link:hover,.nav-link.active{color:#fff;background:rgba(255,255,255,0.12)}
+.nav-user{display:flex;align-items:center;gap:10px;margin-left:auto}
+.nav-avatar{width:34px;height:34px;border-radius:50%;background:var(--green-400);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:var(--green-900)}
+.nav-role-badge{background:var(--amber-500);color:#fff;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600}
+.btn-logout{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:6px 14px;border-radius:6px;font-family:inherit;font-size:13px;cursor:pointer}
+
+/* LAYOUT */
+.app-layout{
+  display:flex;
+  min-height:calc(100vh - 60px);
+}
+
+.sidebar{
+  width:220px;
+  background:var(--card-bg);
+  border-right:1px solid var(--border);
+  padding:1.5rem 1rem;
+  flex-shrink:0;
+}
+
+.sidebar-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:var(--radius-sm);
+  cursor:pointer;
+  font-size:14px;
+  font-weight:500;
+  color:var(--text-mid);
+  transition:all 0.2s;
+  margin-bottom:4px;
+  border:none;
+  background:none;
+  width:100%;
+  font-family:inherit;
+}
+
+.sidebar-item:hover{
+  background:var(--green-50);
+  color:var(--green-700);
+}
+
+.sidebar-item.active{
+  background:var(--green-100);
+  color:var(--green-800);
+  font-weight:600;
+}
+
+.sidebar-icon{
+  font-size:18px;
+  width:24px;
+  text-align:center;
+}
+
+.main-content{
+  flex:1;
+  padding:2rem;
+  overflow:auto;
+}
+
+.page-title{
+  font-size:1.6rem;
+  font-weight:700;
+  color:var(--text-dark);
+  margin-bottom:0.3rem;
+}
+
+.page-sub{
+  color:var(--text-light);
+  font-size:14px;
+  margin-bottom:2rem;
+}
+
+/* CARDS */
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.card-title{font-size:1rem;font-weight:600;color:var(--text-dark)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem;display:flex;align-items:center;gap:1rem}
+.stat-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.stat-icon.green{background:var(--green-100)}
+.stat-icon.amber{background:var(--amber-100)}
+.stat-icon.blue{background:#dbeafe}
+.stat-icon.purple{background:#ede9fe}
+.stat-val{font-size:1.6rem;font-weight:700;line-height:1}
+.stat-label{font-size:12px;color:var(--text-light);margin-top:3px}
+
+/* CROP CARDS */
+.crop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
+.crop-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;cursor:pointer}
+.crop-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.crop-card-img{height:100px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,var(--green-50),var(--earth-200))}
+.crop-card-body{padding:1rem}
+.crop-name{font-weight:700;font-size:1rem;color:var(--text-dark);margin-bottom:4px}
+.crop-price{color:var(--green-700);font-weight:700;font-size:1.1rem}
+.crop-meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.crop-qty{font-size:12px;color:var(--text-light);background:var(--green-50);padding:3px 8px;border-radius:10px}
+.crop-farmer{font-size:11px;color:var(--text-light);margin-top:4px}
+.crop-actions{display:flex;gap:6px;margin-top:10px}
+.priority-badge{background:var(--amber-100);color:var(--amber-600);font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;text-transform:uppercase}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;display:flex;align-items:center;justify-content:center}
+.modal{background:#fff;border-radius:var(--radius);width:500px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-md)}
+.modal-header{padding:1.5rem 1.5rem 0;display:flex;align-items:center;justify-content:space-between}
+.modal-header h3{font-size:1.2rem;font-weight:700}
+.modal-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--text-light);line-height:1}
+.modal-body{padding:1.5rem}
+.modal-footer{padding:0 1.5rem 1.5rem;display:flex;gap:10px;justify-content:flex-end}
+
+/* WEATHER */
+.weather-card{background:linear-gradient(135deg,#1e40af,#2563eb,#0284c7);color:#fff;border-radius:var(--radius);padding:1.5rem;display:flex;align-items:center;gap:1.5rem}
+.weather-icon{font-size:52px;line-height:1}
+.weather-temp{font-size:2.5rem;font-weight:700;line-height:1}
+.weather-desc{opacity:0.85;font-size:14px;margin-top:4px}
+.weather-details{display:flex;gap:1.5rem;margin-top:12px;font-size:13px;opacity:0.85}
+.forecast-row{display:flex;gap:12px;margin-top:12px;overflow-x:auto}
+.forecast-item{background:rgba(255,255,255,0.15);border-radius:8px;padding:8px 14px;text-align:center;font-size:12px;flex-shrink:0}
+.forecast-item .fi-day{opacity:0.75;margin-bottom:4px}
+.forecast-item .fi-icon{font-size:20px;margin:4px 0}
+.forecast-item .fi-temp{font-weight:600}
+
+/* PRICE TABLE */
+.price-table{width:100%;border-collapse:collapse}
+.price-table th{background:var(--green-50);padding:10px 14px;text-align:left;font-size:12px;font-weight:600;color:var(--green-800);border-bottom:1px solid var(--border)}
+.price-table td{padding:10px 14px;border-bottom:1px solid var(--border-light);font-size:14px}
+.price-table tr:last-child td{border-bottom:none}
+.price-up{color:#16a34a;font-weight:600}
+.price-down{color:#dc2626;font-weight:600}
+.price-bar{height:6px;border-radius:3px;background:var(--green-200);display:inline-block;vertical-align:middle;margin-left:6px}
+
+/* TRANSPORT */
+.transport-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;display:flex;gap:12px;align-items:flex-start}
+.transport-icon{font-size:28px;flex-shrink:0}
+.transport-name{font-weight:600;font-size:14px}
+.transport-detail{font-size:12px;color:var(--text-light);margin-top:2px}
+.transport-contact{margin-top:6px;font-size:13px;color:var(--green-700);font-weight:500}
+
+/* SUPPORT */
+.support-item{border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;display:flex;gap:12px;align-items:center}
+.support-icon{font-size:24px}
+
+/* TAGS */
+.tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:500}
+.tag-green{background:var(--green-100);color:var(--green-800)}
+.tag-amber{background:var(--amber-100);color:var(--amber-600)}
+.tag-blue{background:#dbeafe;color:#1e40af}
+
+/* PRIORITY SELECTOR */
+.priority-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.priority-crop-btn{border:1.5px solid var(--border);border-radius:8px;padding:8px;background:#fff;cursor:pointer;text-align:center;font-family:inherit;font-size:13px;transition:all 0.2s}
+.priority-crop-btn.selected{border-color:var(--amber-500);background:var(--amber-50);color:var(--amber-700)}
+.priority-crop-btn .pci{font-size:24px;display:block;margin-bottom:4px}
+
+/* BUYER LIST */
+.buyer-item{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid var(--border-light)}
+.buyer-item:last-child{border-bottom:none}
+.buyer-avatar{width:36px;height:36px;border-radius:50%;background:var(--green-100);color:var(--green-800);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.buyer-name{font-size:14px;font-weight:500}
+.buyer-info{font-size:12px;color:var(--text-light)}
+
+/* FIELD OFFICER */
+.officer-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;background:linear-gradient(135deg,var(--green-50),var(--earth-100))}
+.officer-name{font-weight:700;font-size:14px}
+.officer-area{font-size:12px;color:var(--text-light);margin-top:2px}
+.officer-contact{margin-top:8px;font-size:13px}
+
+/* CONTACT MODAL */
+.contact-info-row{display:flex;align-items:center;gap:8px;padding:10px;background:var(--green-50);border-radius:8px;margin-bottom:8px}
+.contact-info-row span:first-child{font-size:20px}
+.contact-val{font-size:14px;color:var(--green-800);font-weight:500}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:3rem;color:var(--text-light)}
+.empty-state .empty-icon{font-size:48px;margin-bottom:1rem;opacity:0.4}
+.empty-state p{margin-top:0.5rem;font-size:14px}
+
+/* ALERT */
+.alert{padding:10px 14px;border-radius:8px;font-size:14px;margin-bottom:1rem}
+.alert-error{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.alert-success{background:var(--green-100);color:var(--green-800);border:1px solid var(--green-300)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+@media(max-width:900px){
+  .auth-left{display:none}
+  .auth-right{width:100%}
+  .grid-4{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .sidebar{display:none}
+  .grid-4{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .main-content{padding:1rem}
+  .navbar{padding:0 1rem}
+}
+
+.fade-in{animation:fadeIn 0.3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+const CROP_EMOJIS = {
+  'Rice':'🌾','Wheat':'🌿','Tomato':'🍅','Onion':'🧅','Potato':'🥔',
+  'Maize':'🌽','Cotton':'🌱','Sugarcane':'🎋','Mango':'🥭','Banana':'🍌',
+  'Soybean':'🫘','Chilli':'🌶️','Brinjal':'🍆','Cauliflower':'🥦','Other':'🌿'
+};
+
+const TRANSPORT = [
+  {name:'Rajesh Transport Co.',type:'Heavy Trucks',area:'Hyderabad–Pune Route',phone:'+91 98765 43210',icon:'🚛'},
+  {name:'Kisan Logistics',type:'Mini Trucks & Tempos',area:'Local & Regional',phone:'+91 87654 32109',icon:'🚚'},
+  {name:'AgroCool Carriers',type:'Refrigerated Vans',area:'Perishables Specialist',phone:'+91 76543 21098',icon:'🚐'},
+  {name:'Rural Express',type:'Pickup & Last Mile',area:'Village to Mandi',phone:'+91 65432 10987',icon:'🛻'},
+];
+const SUPPORT = [
+  {name:'KisanKart Helpline',desc:'24/7 platform support',contact:'1800-123-4567',icon:'📞',tag:'Free'},
+  {name:'PM Kisan Samman',desc:'Govt. farmer scheme help',contact:'155261',icon:'🏛️',tag:'Govt'},
+  {name:'Crop Insurance Help',desc:'PMFBY & schemes',contact:'+91 11-2338-3823',icon:'🛡️',tag:'Insurance'},
+  {name:'Soil Testing Lab',desc:'Send samples, get results',contact:'soiltest@kkart.in',icon:'🧪',tag:'Lab'},
+];
+const OFFICERS = [
+  {name:'Dr. Suresh Reddy',area:'Rangareddy District',specialty:'Cereals & Pulses',phone:'+91 94400 11223',email:'suresh.r@agri.gov.in'},
+  {name:'Ms. Priya Nair',area:'Medak District',specialty:'Horticulture',phone:'+91 94400 44556',email:'priya.n@agri.gov.in'},
+  {name:'Mr. Ravi Kumar',area:'Nizamabad District',specialty:'Cotton & Oil Seeds',phone:'+91 94400 77889',email:'ravi.k@agri.gov.in'},
+];
+const PRICE_DATA = [
+  {crop:'Rice',unit:'Quintal',price:2180,change:2.4,icon:'🌾'},
+  {crop:'Wheat',unit:'Quintal',price:2275,change:-0.8,icon:'🌿'},
+  {crop:'Tomato',unit:'100kg',price:1850,change:5.2,icon:'🍅'},
+  {crop:'Onion',unit:'Quintal',price:1620,change:-1.2,icon:'🧅'},
+  {crop:'Potato',unit:'Quintal',price:1240,change:0.6,icon:'🥔'},
+  {crop:'Maize',unit:'Quintal',price:1890,change:3.1,icon:'🌽'},
+  {crop:'Soybean',unit:'Quintal',price:4580,change:1.8,icon:'🫘'},
+  {crop:'Cotton',unit:'Quintal',price:6720,change:-0.4,icon:'🌱'},
+];
+const WEATHER_CITIES = ['Hyderabad','Bangalore','Pune','Nagpur','Lucknow'];
+const FORECAST = [
+  {day:'Mon',icon:'☀️',high:36,low:24},{day:'Tue',icon:'⛅',high:34,low:23},
+  {day:'Wed',icon:'🌧️',high:29,low:21},{day:'Thu',icon:'⛈️',high:27,low:20},
+  {day:'Fri',icon:'🌤️',high:31,low:22},{day:'Sat',icon:'☀️',high:35,low:23},{day:'Sun',icon:'☀️',high:37,low:24}
+];
+
+let state = {
+  page:'auth',
+  authMode:'login',
+  user:null,
+  crops:JSON.parse(localStorage.getItem('kk_crops')||'[]'),
+  users:JSON.parse(localStorage.getItem('kk_users')||'[]'),
+  activeSection:'dashboard',
+  modal:null,
+  editCrop:null,
+  viewCrop:null,
+  priorityCrops:JSON.parse(localStorage.getItem('kk_priority')||'[]'),
+  formData:{},
+  error:'',
+  success:'',
+};
+
+function save(){
+  localStorage.setItem('kk_crops',JSON.stringify(state.crops));
+  localStorage.setItem('kk_users',JSON.stringify(state.users));
+  localStorage.setItem('kk_priority',JSON.stringify(state.priorityCrops));
+}
+
+function render(){
+  const app=document.getElementById('app');
+  if(state.page==='auth'){app.innerHTML=renderAuth();bindAuth();}
+  else{app.innerHTML=renderApp();bindApp();}
+}
+
+function renderAuth(){
+  return `<div class="auth-page">
+    <div class="auth-left">
+      <div class="auth-badge">🌾 India's Farmer Marketplace</div>
+      <h1>Kisan<br>Kart</h1>
+      <p>Connect directly with buyers. Cut the middleman. Grow your earnings. Fresh produce, fair prices — powered by technology built for Indian farmers.</p>
+      <div style="margin-top:2.5rem;display:flex;gap:1.5rem;flex-wrap:wrap">
+        <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:14px 20px;border:1px solid rgba(255,255,255,0.2)">
+          <div style="font-size:1.4rem;font-weight:700">2,400+</div><div style="font-size:12px;opacity:0.8">Active Farmers</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:14px 20px;border:1px solid rgba(255,255,255,0.2)">
+          <div style="font-size:1.4rem;font-weight:700">₹8.2Cr</div><div style="font-size:12px;opacity:0.8">Trade Volume</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:14px 20px;border:1px solid rgba(255,255,255,0.2)">
+          <div style="font-size:1.4rem;font-weight:700">18</div><div style="font-size:12px;opacity:0.8">States Covered</div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-form">
+        <h2>${state.authMode==='login'?'Welcome back':'Create account'}</h2>
+        <p>${state.authMode==='login'?'Sign in to your KisanKart account':'Join thousands of farmers & buyers'}</p>
+        ${state.error?`<div class="alert alert-error">${state.error}</div>`:''}
+        ${state.authMode==='register'?`
+        <div class="form-group"><label>Full Name</label><input id="a-name" placeholder="Your full name" /></div>
+        <div style="margin-bottom:1rem"><label style="font-size:13px;font-weight:500;color:var(--text-mid);display:block;margin-bottom:8px">I am a</label>
+          <div class="role-btns">
+            <button class="role-btn ${state.formData.role==='farmer'?'active':''}" id="role-farmer"><span class="role-icon">👨‍🌾</span>Farmer</button>
+            <button class="role-btn ${state.formData.role==='buyer'?'active':''}" id="role-buyer"><span class="role-icon">🛒</span>Buyer</button>
+          </div></div>`:''}
+        <div class="form-group"><label>Email</label><input id="a-email" type="email" placeholder="your@email.com" value="${state.formData.email||''}" /></div>
+        <div class="form-group"><label>Password</label><input id="a-pass" type="password" placeholder="Password" /></div>
+        ${state.authMode==='register'?`<div class="form-group"><label>Phone</label><input id="a-phone" placeholder="+91 XXXXX XXXXX" /></div>`:''}
+        <button class="btn-primary" id="auth-submit">${state.authMode==='login'?'Sign In':'Create Account'}</button>
+        <div class="auth-toggle">
+          ${state.authMode==='login'?`New to KisanKart? <a id="auth-toggle">Register here</a>`:`Already have an account? <a id="auth-toggle">Sign in</a>`}
+        </div>
+        ${state.authMode==='login'?`<div style="margin-top:1rem;padding:10px;background:var(--green-50);border-radius:8px;font-size:12px;color:var(--text-mid)">
+          <strong>Demo:</strong> Register as Farmer or Buyer to explore, or use existing accounts.
+        </div>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function bindAuth(){
+  document.getElementById('auth-toggle')?.addEventListener('click',()=>{
+    state.authMode=state.authMode==='login'?'register':'login';state.error='';state.formData={};render();
+  });
+  document.getElementById('role-farmer')?.addEventListener('click',()=>{state.formData.role='farmer';render();});
+  document.getElementById('role-buyer')?.addEventListener('click',()=>{state.formData.role='buyer';render();});
+  document.getElementById('auth-submit')?.addEventListener('click',()=>{
+    const email=document.getElementById('a-email')?.value.trim();
+    const pass=document.getElementById('a-pass')?.value;
+    state.formData.email=email;state.error='';
+    if(state.authMode==='register'){
+      const name=document.getElementById('a-name')?.value.trim();
+      const phone=document.getElementById('a-phone')?.value.trim();
+      const role=state.formData.role;
+      if(!name||!email||!pass||!role||!phone){state.error='Please fill all fields and select a role.';render();return;}
+      if(state.users.find(u=>u.email===email)){state.error='Email already registered.';render();return;}
+      const u={id:Date.now(),name,email,pass,phone,role};
+      state.users.push(u);save();state.user=u;state.page='app';state.activeSection='dashboard';state.formData={};render();
+    } else {
+      const u=state.users.find(u=>u.email===email&&u.pass===pass);
+      if(!u){state.error='Invalid email or password.';render();return;}
+      state.user=u;state.page='app';state.activeSection='dashboard';state.formData={};render();
+    }
+  });
+}
+
+function renderApp(){
+  return `
+    ${renderNav()}
+    <div class="app-layout">
+      ${renderSidebar()}
+      <div class="main-content fade-in">
+        ${renderSection()}
+      </div>
+    </div>
+    ${state.modal?renderModal():''}
+  `;
+}
+
+function renderNav(){
+  const u=state.user;
+  return `<nav class="navbar">
+    <div class="nav-brand"><span>🌾</span> KisanKart</div>
+    <button class="nav-link ${state.activeSection==='dashboard'?'active':''}" data-nav="dashboard">Dashboard</button>
+    <button class="nav-link ${state.activeSection==='crops'?'active':''}" data-nav="crops">${u.role==='farmer'?'My Crops':'Browse Crops'}</button>
+    <button class="nav-link ${state.activeSection==='prices'?'active':''}" data-nav="prices">Prices</button>
+    <button class="nav-link ${state.activeSection==='services'?'active':''}" data-nav="services">Services</button>
+    <div class="nav-user">
+      <div class="nav-avatar">${u.name.charAt(0).toUpperCase()}</div>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:#fff">${u.name}</div>
+        <span class="nav-role-badge">${u.role==='farmer'?'🌾 Farmer':'🛒 Buyer'}</span>
+      </div>
+      <button class="btn-logout" id="logout-btn">Logout</button>
+    </div>
+  </nav>`;
+}
+
+function renderSidebar(){
+  const u=state.user;
+  const items=u.role==='farmer'?[
+    {id:'dashboard',icon:'🏠',label:'Dashboard'},
+    {id:'crops',icon:'🌿',label:'My Crops'},
+    {id:'buyers',icon:'👥',label:'Active Buyers'},
+    {id:'prices',icon:'📈',label:'Crop Prices'},
+    {id:'weather',icon:'⛅',label:'Weather'},
+    {id:'transport',icon:'🚛',label:'Transport'},
+    {id:'officers',icon:'👨‍💼',label:'Field Officers'},
+    {id:'support',icon:'📞',label:'Support'},
+  ]:[
+    {id:'dashboard',icon:'🏠',label:'Dashboard'},
+    {id:'crops',icon:'🌾',label:'Browse Crops'},
+    {id:'priority',icon:'⭐',label:'Priority Crops'},
+    {id:'prices',icon:'📈',label:'Crop Prices'},
+    {id:'weather',icon:'⛅',label:'Weather'},
+    {id:'transport',icon:'🚛',label:'Transport'},
+    {id:'support',icon:'📞',label:'Support'},
+  ];
+  return `<aside class="sidebar">
+    <div style="font-size:11px;font-weight:600;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;padding:0 12px">Menu</div>
+    ${items.map(i=>`<button class="sidebar-item ${state.activeSection===i.id?'active':''}" data-nav="${i.id}"><span class="sidebar-icon">${i.icon}</span>${i.label}</button>`).join('')}
+  </aside>`;
+}
+
+function renderSection(){
+  const s=state.activeSection;
+  if(s==='dashboard')return state.user.role==='farmer'?renderFarmerDash():renderBuyerDash();
+  if(s==='crops')return state.user.role==='farmer'?renderFarmerCrops():renderBuyerCrops();
+  if(s==='buyers')return renderBuyers();
+  if(s==='priority')return renderPriority();
+  if(s==='prices')return renderPrices();
+  if(s==='weather')return renderWeather();
+  if(s==='transport')return renderTransport();
+  if(s==='officers')return renderOfficers();
+  if(s==='support')return renderSupport();
+  return '';
+}
+
+function renderFarmerDash(){
+  const myCrops=state.crops.filter(c=>c.farmerId===state.user.id);
+  const buyers=state.users.filter(u=>u.role==='buyer');
+  return `<div>
+    <div class="page-title">Welcome back, ${state.user.name.split(' ')[0]}! 👨‍🌾</div>
+    <div class="page-sub">Here's your farming overview for today.</div>
+    <div class="grid-4" style="margin-bottom:1.5rem">
+      <div class="stat-card"><div class="stat-icon green">🌿</div><div><div class="stat-val">${myCrops.length}</div><div class="stat-label">My Crops Listed</div></div></div>
+      <div class="stat-card"><div class="stat-icon amber">👥</div><div><div class="stat-val">${buyers.length}</div><div class="stat-label">Active Buyers</div></div></div>
+      <div class="stat-card"><div class="stat-icon blue">📦</div><div><div class="stat-val">${myCrops.reduce((a,c)=>a+Number(c.qty),0)} kg</div><div class="stat-label">Total Stock</div></div></div>
+      <div class="stat-card"><div class="stat-icon purple">☀️</div><div><div class="stat-val">34°C</div><div class="stat-label">Today's Temp</div></div></div>
+    </div>
+    <div class="grid-2" style="margin-bottom:1.5rem">
+      ${renderWeatherMini()}
+      <div class="card">
+        <div class="card-header"><span class="card-title">📈 Today's Top Prices</span><a style="font-size:12px;color:var(--green-700);cursor:pointer" data-nav="prices">View all →</a></div>
+        ${PRICE_DATA.slice(0,4).map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-light)">
+          <span style="font-size:14px">${p.icon} ${p.crop}</span>
+          <span style="font-size:14px;font-weight:600">₹${p.price.toLocaleString()}/${p.unit}</span>
+          <span class="${p.change>=0?'price-up':'price-down'}">${p.change>=0?'▲':'▼'} ${Math.abs(p.change)}%</span>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">🌿 My Recent Crops</span><button class="btn-sm btn-green" id="add-crop-btn">+ Add Crop</button></div>
+      ${myCrops.length===0?`<div class="empty-state"><div class="empty-icon">🌱</div><h3>No crops yet</h3><p>Add your first crop to start selling!</p></div>`:`
+      <div class="crop-grid">${myCrops.slice(0,4).map(c=>renderCropCard(c,true)).join('')}</div>`}
+    </div>
+  </div>`;
+}
+
+function renderBuyerDash(){
+  const allCrops=state.crops;
+  const farmers=state.users.filter(u=>u.role==='farmer');
+  const priority=state.priorityCrops;
+  const prioritized=allCrops.filter(c=>priority.includes(c.name));
+  return `<div>
+    <div class="page-title">Hello, ${state.user.name.split(' ')[0]}! 🛒</div>
+    <div class="page-sub">Discover fresh produce directly from farmers.</div>
+    <div class="grid-4" style="margin-bottom:1.5rem">
+      <div class="stat-card"><div class="stat-icon green">🌾</div><div><div class="stat-val">${allCrops.length}</div><div class="stat-label">Crops Available</div></div></div>
+      <div class="stat-card"><div class="stat-icon amber">👨‍🌾</div><div><div class="stat-val">${farmers.length}</div><div class="stat-label">Active Farmers</div></div></div>
+      <div class="stat-card"><div class="stat-icon blue">⭐</div><div><div class="stat-val">${priority.length}</div><div class="stat-label">Priority Crops</div></div></div>
+      <div class="stat-card"><div class="stat-icon purple">☀️</div><div><div class="stat-val">34°C</div><div class="stat-label">Today's Temp</div></div></div>
+    </div>
+    ${prioritized.length>0?`<div class="card" style="margin-bottom:1.5rem;border:1.5px solid var(--amber-400)">
+      <div class="card-header"><span class="card-title">⭐ Your Priority Crops</span><span class="tag tag-amber">Matched ${prioritized.length}</span></div>
+      <div class="crop-grid">${prioritized.map(c=>renderCropCard(c,false,true)).join('')}</div>
+    </div>`:''}
+    <div class="grid-2" style="margin-bottom:1.5rem">
+      ${renderWeatherMini()}
+      <div class="card">
+        <div class="card-header"><span class="card-title">📈 Today's Market Prices</span></div>
+        ${PRICE_DATA.slice(0,4).map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-light)">
+          <span style="font-size:14px">${p.icon} ${p.crop}</span>
+          <span style="font-size:14px;font-weight:600">₹${p.price.toLocaleString()}/${p.unit}</span>
+          <span class="${p.change>=0?'price-up':'price-down'}">${p.change>=0?'▲':'▼'} ${Math.abs(p.change)}%</span>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">🌾 Latest Crops from Farmers</span></div>
+      ${allCrops.length===0?`<div class="empty-state"><div class="empty-icon">🌱</div><h3>No crops listed yet</h3><p>Farmers will list their produce here soon.</p></div>`:`
+      <div class="crop-grid">${allCrops.slice(0,4).map(c=>renderCropCard(c,false)).join('')}</div>`}
+    </div>
+  </div>`;
+}
+
+function renderCropCard(c,isOwner=false,isPriority=false){
+  const emoji=CROP_EMOJIS[c.name]||'🌿';
+  return `<div class="crop-card" data-crop-id="${c.id}">
+    <div class="crop-card-img">${emoji}</div>
+    <div class="crop-card-body">
+      ${isPriority?'<div class="priority-badge">⭐ Priority</div>':'' }
+      <div class="crop-name">${c.name}</div>
+      <div class="crop-price">₹${Number(c.price).toLocaleString()} / ${c.unit||'kg'}</div>
+      <div class="crop-meta">
+        <span class="crop-qty">📦 ${c.qty} ${c.unit||'kg'}</span>
+      </div>
+      ${!isOwner?`<div class="crop-farmer">👨‍🌾 ${c.farmerName}</div>`:''}
+      ${isOwner?`<div class="crop-actions">
+        <button class="btn-sm btn-outline edit-crop-btn" data-crop-id="${c.id}">✏️ Edit</button>
+        <button class="btn-sm btn-red delete-crop-btn" data-crop-id="${c.id}">🗑️</button>
+      </div>`:`<div style="margin-top:8px"><button class="btn-sm btn-green view-contact-btn" data-crop-id="${c.id}" style="width:100%">📞 Contact Farmer</button></div>`}
+    </div>
+  </div>`;
+}
+
+function renderFarmerCrops(){
+  const myCrops=state.crops.filter(c=>c.farmerId===state.user.id);
+  return `<div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
+      <div><div class="page-title">My Crops</div><div class="page-sub">Manage your crop listings</div></div>
+      <button class="btn-sm btn-green" style="padding:10px 18px;font-size:14px" id="add-crop-btn">+ Add New Crop</button>
+    </div>
+    ${myCrops.length===0?`<div class="card"><div class="empty-state"><div class="empty-icon">🌱</div><h3>No crops listed</h3><p>Add your first crop to start receiving inquiries from buyers!</p><button class="btn-sm btn-green" id="add-crop-btn" style="margin-top:1rem;padding:10px 20px">+ Add First Crop</button></div></div>`:`
+    <div class="crop-grid">${myCrops.map(c=>renderCropCard(c,true)).join('')}</div>`}
+  </div>`;
+}
+
+function renderBuyerCrops(){
+  const priority=state.priorityCrops;
+  const sorted=[...state.crops].sort((a,b)=>{
+    const ap=priority.includes(a.name)?1:0,bp=priority.includes(b.name)?1:0;
+    return bp-ap;
+  });
+  return `<div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
+      <div><div class="page-title">Browse Crops</div><div class="page-sub">All crops available from farmers</div></div>
+      <button class="btn-sm btn-outline" data-nav="priority">⭐ Set Priorities</button>
+    </div>
+    ${sorted.length===0?`<div class="card"><div class="empty-state"><div class="empty-icon">🌾</div><h3>No crops available</h3><p>Farmers haven't listed crops yet. Check back soon!</p></div></div>`:`
+    <div class="crop-grid">${sorted.map(c=>renderCropCard(c,false,priority.includes(c.name))).join('')}</div>`}
+  </div>`;
+}
+
+function renderBuyers(){
+  const buyers=state.users.filter(u=>u.role==='buyer');
+  return `<div>
+    <div class="page-title">Active Buyers</div>
+    <div class="page-sub">Buyers currently registered on KisanKart</div>
+    <div class="card" style="margin-top:1rem">
+      ${buyers.length===0?`<div class="empty-state"><div class="empty-icon">👥</div><h3>No buyers yet</h3><p>Buyers will appear here once they register.</p></div>`:`
+      ${buyers.map(b=>`<div class="buyer-item">
+        <div class="buyer-avatar">${b.name.charAt(0)}</div>
+        <div style="flex:1"><div class="buyer-name">${b.name}</div><div class="buyer-info">📱 ${b.phone||'N/A'} · ✉️ ${b.email}</div></div>
+        <span class="tag tag-green">Active</span>
+      </div>`).join('')}`}
+    </div>
+  </div>`;
+}
+
+function renderPriority(){
+  const crops=['Rice','Wheat','Tomato','Onion','Potato','Maize','Cotton','Sugarcane','Mango','Banana','Soybean','Chilli','Brinjal','Cauliflower'];
+  const p=state.priorityCrops;
+  return `<div>
+    <div class="page-title">⭐ Priority Crops</div>
+    <div class="page-sub">Select crops you want to buy. Priority crops appear at the top of your browse list.</div>
+    <div class="card" style="margin-top:1rem">
+      <div class="priority-grid">
+        ${crops.map(c=>`<button class="priority-crop-btn ${p.includes(c)?'selected':''}" data-priority="${c}">
+          <span class="pci">${CROP_EMOJIS[c]||'🌿'}</span>${c}${p.includes(c)?'<br><span style="font-size:10px;color:var(--amber-600)">✓ Selected</span>':''}
+        </button>`).join('')}
+      </div>
+      <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px">
+        <span style="font-size:14px;color:var(--text-light)">${p.length} crops selected</span>
+        ${p.length>0?`<button class="btn-sm btn-red" id="clear-priority">Clear All</button>`:''}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderPrices(){
+  return `<div>
+    <div class="page-title">📈 Daily Crop Price Trends</div>
+    <div class="page-sub">Live mandi prices updated daily — source: AGMARKNET</div>
+    <div class="card" style="margin-top:1rem">
+      <table class="price-table">
+        <thead><tr><th>Crop</th><th>Price</th><th>Unit</th><th>Change (24h)</th><th>Trend</th></tr></thead>
+        <tbody>
+          ${PRICE_DATA.map(p=>{
+            const barW=Math.round(Math.abs(p.change)*10);
+            const col=p.change>=0?'#bbf7d0':'#fecaca';
+            return `<tr>
+              <td>${p.icon} <strong>${p.crop}</strong></td>
+              <td style="font-weight:700">₹${p.price.toLocaleString()}</td>
+              <td style="color:var(--text-light)">per ${p.unit}</td>
+              <td class="${p.change>=0?'price-up':'price-down'}">${p.change>=0?'▲ +':'▼ '}${Math.abs(p.change)}%</td>
+              <td><span class="price-bar" style="width:${barW*3}px;background:${col}"></span></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:1rem;font-size:12px;color:var(--text-light);text-align:center">⚡ Prices are simulated for demonstration. Real prices vary by region and season.</div>
+  </div>`;
+}
+
+function renderWeatherMini(){
+  return `<div class="weather-card">
+    <div>
+      <div style="font-size:12px;opacity:0.75;margin-bottom:6px">📍 Hyderabad, Telangana</div>
+      <div class="weather-temp">34°C</div>
+      <div class="weather-desc">Partly Cloudy · Humidity 62%</div>
+      <div class="weather-details">
+        <span>💨 18 km/h</span><span>👁️ 10 km</span><span>🌧️ 20%</span>
+      </div>
+    </div>
+    <div style="text-align:center"><div style="font-size:56px">⛅</div></div>
+  </div>`;
+}
+
+function renderWeather(){
+  return `<div>
+    <div class="page-title">⛅ Weather Forecast</div>
+    <div class="page-sub">Plan your farming activities with accurate weather data</div>
+    <div style="margin-top:1.5rem">
+      ${renderWeatherMini()}
+      <div class="card" style="margin-top:1.2rem">
+        <div class="card-title" style="margin-bottom:1rem">7-Day Forecast</div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px">
+          ${FORECAST.map(f=>`<div style="text-align:center;background:var(--green-50);border-radius:10px;padding:12px 6px">
+            <div style="font-size:12px;color:var(--text-light);font-weight:500">${f.day}</div>
+            <div style="font-size:28px;margin:6px 0">${f.icon}</div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-dark)">${f.high}°</div>
+            <div style="font-size:11px;color:var(--text-light)">${f.low}°</div>
+          </div>`).join('')}
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:1.2rem">
+        <div class="card"><div style="font-size:28px;margin-bottom:8px">🌱</div><div class="card-title">Sowing Conditions</div><p style="font-size:13px;color:var(--text-mid);margin-top:6px">Good conditions for Rabi crops. Soil moisture adequate.</p></div>
+        <div class="card"><div style="font-size:28px;margin-bottom:8px">💧</div><div class="card-title">Irrigation Advisory</div><p style="font-size:13px;color:var(--text-mid);margin-top:6px">Reduce irrigation by 30% — rain expected mid-week.</p></div>
+        <div class="card"><div style="font-size:28px;margin-bottom:8px">🐛</div><div class="card-title">Pest Alert</div><p style="font-size:13px;color:var(--text-mid);margin-top:6px">Moderate risk of aphids. Check cotton crops regularly.</p></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderTransport(){
+  return `<div>
+    <div class="page-title">🚛 Nearby Transport Services</div>
+    <div class="page-sub">Reliable logistics partners for your produce</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem">
+      ${TRANSPORT.map(t=>`<div class="transport-card">
+        <div class="transport-icon">${t.icon}</div>
+        <div>
+          <div class="transport-name">${t.name}</div>
+          <div class="transport-detail">🏷️ ${t.type}</div>
+          <div class="transport-detail">📍 ${t.area}</div>
+          <div class="transport-contact">📞 ${t.phone}</div>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderOfficers(){
+  return `<div>
+    <div class="page-title">👨‍💼 Plant Scout / Field Officers</div>
+    <div class="page-sub">Govt. agriculture officers for expert guidance in your area</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:1.5rem">
+      ${OFFICERS.map(o=>`<div class="officer-card">
+        <div style="font-size:36px;margin-bottom:8px">👨‍🌾</div>
+        <div class="officer-name">${o.name}</div>
+        <div class="officer-area">📍 ${o.area}</div>
+        <div style="margin-top:6px"><span class="tag tag-green">${o.specialty}</span></div>
+        <div class="officer-contact">📞 ${o.phone}<br>✉️ ${o.email}</div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderSupport(){
+  return `<div>
+    <div class="page-title">📞 Customer Support</div>
+    <div class="page-sub">Get help from KisanKart or government authorities</div>
+    <div style="display:grid;gap:1rem;margin-top:1.5rem">
+      ${SUPPORT.map(s=>`<div class="support-item">
+        <span class="support-icon">${s.icon}</span>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:14px">${s.name}</div>
+          <div style="font-size:13px;color:var(--text-light)">${s.desc}</div>
+          <div style="margin-top:4px;font-size:14px;color:var(--green-700);font-weight:600">${s.contact}</div>
+        </div>
+        <span class="tag ${s.tag==='Free'?'tag-green':s.tag==='Govt'?'tag-blue':'tag-amber'}">${s.tag}</span>
+      </div>`).join('')}
+    </div>
+    <div class="card" style="margin-top:1.5rem;background:var(--green-50)">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:36px">💬</span>
+        <div>
+          <div style="font-weight:700;font-size:1rem;color:var(--green-800)">Send us a message</div>
+          <div style="font-size:13px;color:var(--text-mid);margin-top:4px">For platform issues, write to <strong>support@kisankart.in</strong> or WhatsApp us at <strong>+91 98700 12345</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderModal(){
+  const m=state.modal;
+  if(m==='add-crop'||m==='edit-crop'){
+    const c=state.editCrop||{};
+    const crops=Object.keys(CROP_EMOJIS);
+    return `<div class="modal-overlay" id="modal-overlay">
+      <div class="modal">
+        <div class="modal-header"><h3>${m==='edit-crop'?'✏️ Edit Crop':'➕ Add New Crop'}</h3><button class="modal-close" id="modal-close">×</button></div>
+        <div class="modal-body">
+          ${state.error?`<div class="alert alert-error">${state.error}</div>`:''}
+          <div class="form-group"><label>Crop Name</label>
+            <select id="m-name"><option value="">Select crop</option>${crops.map(cr=>`<option value="${cr}" ${c.name===cr?'selected':''}>${CROP_EMOJIS[cr]} ${cr}</option>`).join('')}</select>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Price (₹)</label><input id="m-price" type="number" placeholder="e.g. 2000" value="${c.price||''}" /></div>
+            <div class="form-group"><label>Quantity</label><input id="m-qty" type="number" placeholder="e.g. 500" value="${c.qty||''}" /></div>
+          </div>
+          <div class="form-group"><label>Unit</label>
+            <select id="m-unit"><option value="kg" ${c.unit==='kg'?'selected':''}>kg</option><option value="Quintal" ${c.unit==='Quintal'?'selected':''}>Quintal</option><option value="100kg" ${c.unit==='100kg'?'selected':''}>100kg</option><option value="Tonne" ${c.unit==='Tonne'?'selected':''}>Tonne</option></select>
+          </div>
+          <div class="form-group"><label>Description (optional)</label><input id="m-desc" placeholder="Quality, variety, harvest date..." value="${c.desc||''}" /></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-sm btn-outline" id="modal-close2">Cancel</button>
+          <button class="btn-sm btn-green" id="save-crop-btn">${m==='edit-crop'?'Save Changes':'Add Crop'}</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  if(m==='view-contact'){
+    const c=state.viewCrop;
+    const farmer=state.users.find(u=>u.id===c.farmerId);
+    const emoji=CROP_EMOJIS[c.name]||'🌿';
+    return `<div class="modal-overlay" id="modal-overlay">
+      <div class="modal">
+        <div class="modal-header"><h3>${emoji} ${c.name} — Farmer Contact</h3><button class="modal-close" id="modal-close">×</button></div>
+        <div class="modal-body">
+          <div style="text-align:center;margin-bottom:1.5rem">
+            <div style="font-size:52px">${emoji}</div>
+            <div style="font-size:1.2rem;font-weight:700;margin-top:8px">${c.name}</div>
+            <div style="color:var(--text-light);font-size:13px">₹${Number(c.price).toLocaleString()} / ${c.unit||'kg'} · ${c.qty} ${c.unit||'kg'} available</div>
+          </div>
+          <div style="background:var(--green-50);border-radius:10px;padding:1rem">
+            <div style="font-size:13px;font-weight:600;color:var(--green-800);margin-bottom:10px">👨‍🌾 Farmer Details</div>
+            <div class="contact-info-row"><span>👤</span><div><div style="font-size:11px;color:var(--text-light)">Name</div><div class="contact-val">${farmer?.name||c.farmerName}</div></div></div>
+            <div class="contact-info-row"><span>📞</span><div><div style="font-size:11px;color:var(--text-light)">Phone</div><div class="contact-val">${farmer?.phone||'+91 XXXXX XXXXX'}</div></div></div>
+            <div class="contact-info-row"><span>✉️</span><div><div style="font-size:11px;color:var(--text-light)">Email</div><div class="contact-val">${farmer?.email||c.farmerEmail}</div></div></div>
+          </div>
+          ${c.desc?`<div style="margin-top:1rem;padding:10px;background:var(--earth-100);border-radius:8px;font-size:13px;color:var(--text-mid)">📝 ${c.desc}</div>`:''}
+        </div>
+        <div class="modal-footer"><button class="btn-sm btn-green" id="modal-close">Got it!</button></div>
+      </div>
+    </div>`;
+  }
+  return '';
+}
+
+function bindApp(){
+  document.getElementById('logout-btn')?.addEventListener('click',()=>{
+    state.user=null;state.page='auth';state.authMode='login';state.error='';state.formData={};render();
+  });
+  document.querySelectorAll('[data-nav]').forEach(el=>{
+    el.addEventListener('click',()=>{state.activeSection=el.dataset.nav;state.modal=null;render();});
+  });
+  document.getElementById('add-crop-btn')?.addEventListener('click',()=>{state.modal='add-crop';state.editCrop=null;state.error='';render();});
+  document.querySelectorAll('.edit-crop-btn').forEach(btn=>{
+    btn.addEventListener('click',(e)=>{
+      e.stopPropagation();
+      const id=Number(btn.dataset.cropId);
+      state.editCrop=state.crops.find(c=>c.id===id);
+      state.modal='edit-crop';state.error='';render();
+    });
+  });
+  document.querySelectorAll('.delete-crop-btn').forEach(btn=>{
+    btn.addEventListener('click',(e)=>{
+      e.stopPropagation();
+      const id=Number(btn.dataset.cropId);
+      if(confirm('Delete this crop listing?')){state.crops=state.crops.filter(c=>c.id!==id);save();render();}
+    });
+  });
+  document.querySelectorAll('.view-contact-btn').forEach(btn=>{
+    btn.addEventListener('click',(e)=>{
+      e.stopPropagation();
+      const id=Number(btn.dataset.cropId);
+      state.viewCrop=state.crops.find(c=>c.id===id);
+      state.modal='view-contact';render();
+    });
+  });
+  document.querySelectorAll('.crop-card').forEach(card=>{
+    card.addEventListener('click',()=>{
+      if(state.user.role==='buyer'){
+        const id=Number(card.dataset.cropId);
+        state.viewCrop=state.crops.find(c=>c.id===id);
+        state.modal='view-contact';render();
+      }
+    });
+  });
+  document.querySelectorAll('[data-priority]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const crop=btn.dataset.priority;
+      if(state.priorityCrops.includes(crop)){state.priorityCrops=state.priorityCrops.filter(c=>c!==crop);}
+      else{state.priorityCrops.push(crop);}
+      save();render();
+    });
+  });
+  document.getElementById('clear-priority')?.addEventListener('click',()=>{state.priorityCrops=[];save();render();});
+  document.getElementById('modal-close')?.addEventListener('click',()=>{state.modal=null;state.editCrop=null;render();});
+  document.getElementById('modal-close2')?.addEventListener('click',()=>{state.modal=null;state.editCrop=null;render();});
+  document.getElementById('modal-overlay')?.addEventListener('click',(e)=>{if(e.target.id==='modal-overlay'){state.modal=null;state.editCrop=null;render();}});
+  document.getElementById('save-crop-btn')?.addEventListener('click',()=>{
+    const name=document.getElementById('m-name')?.value;
+    const price=document.getElementById('m-price')?.value;
+    const qty=document.getElementById('m-qty')?.value;
+    const unit=document.getElementById('m-unit')?.value;
+    const desc=document.getElementById('m-desc')?.value;
+    if(!name||!price||!qty){state.error='Please fill crop name, price and quantity.';render();return;}
+    if(state.modal==='edit-crop'&&state.editCrop){
+      const idx=state.crops.findIndex(c=>c.id===state.editCrop.id);
+      state.crops[idx]={...state.crops[idx],name,price,qty,unit,desc};
+    } else {
+      state.crops.push({id:Date.now(),name,price,qty,unit,desc,farmerId:state.user.id,farmerName:state.user.name,farmerEmail:state.user.email});
+    }
+    save();state.modal=null;state.editCrop=null;state.error='';render();
+  });
+}
+
+render();
+</script>
+</body>
+</html>
